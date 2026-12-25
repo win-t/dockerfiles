@@ -11,6 +11,9 @@ on:
       skip-cache:
         type: string
         default: ""
+      only:
+        type: string
+        default: ""
 
 jobs:
   build-and-push:
@@ -29,4 +32,5 @@ jobs:
     - name: Run build and push script
       env:
         SKIP_CACHE: "${{ github.event.inputs.skip-cache }}"
+        ONLY: "${{ github.event.inputs.only }}"
       run: ./build-and-push 2>&1

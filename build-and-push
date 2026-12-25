@@ -20,6 +20,11 @@ build-and-push() (
   tag="wint/$image:latest"
   tag2="wint/$image:$now"
 
+  if ! [[ ",$ONLY," = *",$image,"* ]]; then
+    echo "skipping $image"
+    exit 0
+  fi
+
   if [[ ",$SKIP_CACHE," = *",$image,"* ]] || [[ "$SKIP_CACHE" = "all" ]]; then
     nocache_opts=(--no-cache)
   else
