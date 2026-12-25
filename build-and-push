@@ -20,7 +20,7 @@ build-and-push() (
   tag="wint/$image:latest"
   tag2="wint/$image:$now"
 
-  if ! [[ ",$ONLY," = *",$image,"* ]]; then
+  if [[ -n $ONLY ]] && ! [[ ",$ONLY," = *",$image,"* ]]; then
     echo "skipping $image"
     exit 0
   fi
