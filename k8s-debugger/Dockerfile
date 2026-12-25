@@ -10,9 +10,8 @@ RUN curl -sSLf -o swuser.c      https://raw.githubusercontent.com/win-t/switch-u
  && gcc -Wall -Wextra -Wpedantic -o output/docker_pid1 docker_pid1.c
 
 FROM alpine:latest
-RUN --mount=type=bind,from=extra,source=/work/output,dst=/extra <<'EOR'
-#!/bin/sh
-
+RUN --mount=type=bind,from=extra,source=/work/output,dst=/extra \
+    <<'EOR' /bin/sh
 set -eux
 
 cp /extra/* /usr/local/bin

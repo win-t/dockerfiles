@@ -2,10 +2,15 @@
 
 FROM alpine AS builder
 WORKDIR /data
-RUN apk -U add gcc musl-dev curl
-RUN curl -sSLf -o main.c https://raw.githubusercontent.com/win-t/docker_pid1/refs/heads/master/main.c
-RUN gcc -std=c23 -Os -Wall -Wextra -Wpedantic -Wconversion -Warith-conversion -Werror -fdata-sections -ffunction-sections -Wl,--gc-sections -static -o docker_pid1 main.c \
-  && strip -s docker_pid1
+RUN <<'EOR' /bin/sh
+set -eux
+apk -U add gcc musl-dev make git
+git clone --depth 1 https://github.com/win-t/docker_pid1.git
+cd docker_pid1
+make EXTRA_CFLAGS='-Os -Werror -fdata-sections -ffunction-sections -Wl,--gc-sections -static' docker_pid1
+strip -s docker_pid1
+mv docker_pid1 /data/docker_pid1
+EOR
 
 FROM busybox:musl
 COPY --from=builder /data/docker_pid1 /docker_pid1

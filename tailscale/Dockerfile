@@ -7,9 +7,7 @@ FROM ubuntu:latest
 RUN --mount=type=bind,from=derper-build,source=/build,dst=/derper-build,rw \
     --mount=type=bind,from=wint/pid1,source=/,dst=/pid1-build,rw \
     --mount=type=bind,source=/,dst=/context \
-    <<'EOR'
-#!/bin/bash
-
+    <<'EOR' /bin/bash
 set -euxo pipefail
 version=$( . /etc/os-release && echo $VERSION_CODENAME )
 export DEBIAN_FRONTEND=noninteractive
