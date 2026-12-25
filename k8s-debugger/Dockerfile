@@ -3,19 +3,19 @@
 FROM alpine:latest AS extra
 RUN apk add -U curl gcc musl-dev
 WORKDIR /work
-RUN curl -sSLf -o swuser.c      https://raw.githubusercontent.com/win-t/switch-user/refs/heads/master/main.c \
- && curl -sSLf -o docker_pid1.c https://raw.githubusercontent.com/win-t/docker_pid1/refs/heads/master/main.c \
+RUN curl -sSLf -o swuser.c https://raw.githubusercontent.com/win-t/switch-user/refs/heads/master/main.c \
  && mkdir output \
- && gcc -Wall -Wextra -Wpedantic -o output/swuser      swuser.c \
- && gcc -Wall -Wextra -Wpedantic -o output/docker_pid1 docker_pid1.c
+ && gcc -Wall -Wextra -Wpedantic -o output/swuser      swuser.c
 
 FROM alpine:latest
 RUN --mount=type=bind,from=extra,source=/work/output,dst=/extra \
+    --mount=type=bind,from=wint/pid1,source=/,dst=/pid1-build,rw \
     <<'EOR' /bin/sh
 set -eux
 
 cp /extra/* /usr/local/bin
 chmod u+s /usr/local/bin/swuser
+cp /pid1-build/docker_pid1 /usr/local/bin
 
 apk -U add \
   bash \

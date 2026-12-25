@@ -5,11 +5,11 @@ WORKDIR /data
 RUN <<'EOR' /bin/sh
 set -eux
 apk -U add gcc musl-dev make git
-git clone --depth 1 https://github.com/win-t/docker_pid1.git
-cd docker_pid1
+git clone --depth 1 https://github.com/win-t/docker_pid1.git source
+cd source
 make EXTRA_CFLAGS='-Os -Werror -fdata-sections -ffunction-sections -Wl,--gc-sections -static' docker_pid1
 strip -s docker_pid1
-mv docker_pid1 /data/docker_pid1
+mv docker_pid1 /data
 EOR
 
 FROM busybox:musl
